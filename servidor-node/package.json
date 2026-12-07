@@ -1,0 +1,18 @@
+{
+  "name": "mando-websocket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor Node.js con WebSocket que recibe los comandos de la app Android 'mando' y mueve un rectangulo en una pagina web.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "simular": "node simulador.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Mando WebSocket | Rectangulo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <h1>Mando WebSocket</h1>
+            <p>Mueve el rectangulo con la app Android</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="clients" class="badge">0 conexiones</span>
+          <div id="status" class="status status--off">
+            <span class="status-dot"></span>
+            <span id="statusText">Desconectado</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage-card">
+          <div class="stage-head">
+            <span>Area de juego</span>
+            <span id="lastActionTop" class="stage-action">INICIO</span>
+          </div>
+
+          <div id="stage" class="stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="axis axis-x" aria-hidden="true"></div>
+            <div class="axis axis-y" aria-hidden="true"></div>
+
+            <div id="object" class="object">
+              <span>RECT</span>
+            </div>
+
+            <span class="corner corner--tl">0, 0</span>
+            <span class="corner corner--br">1, 1</span>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="card">
+            <div class="card-head">
+              <h2>Estado del objeto</h2>
+              <span class="pill">en vivo</span>
+            </div>
+
+            <dl class="stats">
+              <div>
+                <dt>Posicion X</dt>
+                <dd id="posX">50.0%</dd>
+              </div>
+              <div>
+                <dt>Posicion Y</dt>
+                <dd id="posY">50.0%</dd>
+              </div>
+              <div>
+                <dt>Ultima entrada</dt>
+                <dd id="lastAction">INICIO</dd>
+              </div>
+            </dl>
+
+            <div class="analog">
+              <div class="analog-head">
+                <span>Joystick analogico</span>
+                <span id="analogValue">x 0.00 &middot; y 0.00</span>
+              </div>
+              <div class="analog-track">
+                <div class="analog-cross"></div>
+                <div id="analogDot" class="analog-dot"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Probar sin el mando</h2>
+            </div>
+            <p class="muted">Usa estos botones o el teclado (flechas / WASD).</p>
+
+            <div class="dpad">
+              <button class="dpad-btn dpad-up" data-action="UP" aria-label="Arriba">&#8593;</button>
+              <button class="dpad-btn dpad-left" data-action="LEFT" aria-label="Izquierda">&#8592;</button>
+              <button class="dpad-btn dpad-reset" data-action="RESET" aria-label="Centrar">&#8635;</button>
+              <button class="dpad-btn dpad-down" data-action="DOWN" aria-label="Abajo">&#8595;</button>
+              <button class="dpad-btn dpad-right" data-action="RIGHT" aria-label="Derecha">&#8594;</button>
+            </div>
+          </section>
+
+          <section class="card card--help">
+            <div class="card-head">
+              <h2>Como conectar la app</h2>
+            </div>
+            <ol class="steps">
+              <li>Abre la app <strong>mando</strong> en el telefono.</li>
+              <li>En <strong>Configuracion</strong> escribe la IP del PC y el puerto <strong>3000</strong>.</li>
+              <li>Telefono y PC deben estar en la misma red Wi-Fi.</li>
+              <li>Entra a <strong>Mando digital</strong> o <strong>Mando analogico</strong>.</li>
+            </ol>
+            <p class="hint">
+              Abre esta pagina en el PC con
+              <code>http://TU_IP:3000</code>.
+            </p>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>Node.js + WebSocket</span>
+        <span id="wsUrl">&mdash;</span>
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
